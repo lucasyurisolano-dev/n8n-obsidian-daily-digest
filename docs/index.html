@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>New Year 2027 AI + n8n + Obsidian Automation Bundle</title>
   <meta name="description" content="5 plug-and-play n8n + AI workflows, a ready-to-use Obsidian starter vault, and a 1-command Docker setup. Self-hosted, private, zero monthly SaaS fees." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="New Year 2027 AI + n8n + Obsidian Automation Bundle" />
+  <meta property="og:description" content="5 self-hosted n8n + AI workflows, Obsidian Starter Vault, and free interactive Docker Stack Generator. Zero monthly SaaS fees." />
+  <meta property="og:url" content="https://lucasyurisolano-dev.github.io/n8n-obsidian-daily-digest/" />
+  <meta property="og:image" content="https://lucasyurisolano-dev.github.io/n8n-obsidian-daily-digest/assets/og-banner-1200x630.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="New Year 2027 AI + n8n + Obsidian Automation Bundle" />
+  <meta name="twitter:description" content="5 plug-and-play n8n + AI workflows + Free Docker Stack Generator ($0/mo self-hosted)." />
+  <meta name="twitter:image" content="https://lucasyurisolano-dev.github.io/n8n-obsidian-daily-digest/assets/og-banner-1200x630.png" />
   <style>
     :root {
       --bg: #0b0f17;
@@ -214,6 +223,66 @@
       font-size: 0.88rem;
       text-align: center;
     }
+    .gen-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 24px 0 36px;
+    }
+    .gen-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .gen-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .gen-field select, .gen-field input {
+      width: 100%;
+      background: #0b101b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+    .gen-outputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .gen-pane pre { margin: 8px 0 10px; max-height: 260px; font-size: 0.82rem; }
+    .gen-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn-sm:hover { border-color: var(--accent); color: var(--accent); }
+    .gen-upsell {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
@@ -283,6 +352,59 @@
           <span class="node ai">3. OpenRouter :free</span><span class="arrow">&rarr;</span>
           <span class="node">Return Unified JSON</span>
         </div>
+      </div>
+    </div>
+
+    <h2 id="stack-generator">Free Interactive n8n + Ollama + Obsidian Stack Generator</h2>
+    <p class="micro">Customize your self-hosted <code>docker-compose.yml</code> and <code>.env</code> in the browser — instant download, zero signup required.</p>
+    <div class="gen-box">
+      <div class="gen-controls">
+        <div class="gen-field">
+          <label for="gen-os">Host OS</label>
+          <select id="gen-os">
+            <option value="linux">Linux / VPS</option>
+            <option value="mac">macOS (Apple Silicon / Intel)</option>
+            <option value="win">Windows (Docker Desktop)</option>
+          </select>
+        </div>
+        <div class="gen-field">
+          <label for="gen-ai">Primary Free AI Provider</label>
+          <select id="gen-ai">
+            <option value="ollama">Local Ollama ($0 private)</option>
+            <option value="gemini">Google Gemini Free Tier</option>
+            <option value="openrouter">OpenRouter :free Models</option>
+          </select>
+        </div>
+        <div class="gen-field">
+          <label for="gen-vault">Obsidian Vault Path</label>
+          <input id="gen-vault" type="text" value="./obsidian-vault" />
+        </div>
+        <div class="gen-field">
+          <label for="gen-port">n8n Local Port</label>
+          <input id="gen-port" type="text" value="5678" />
+        </div>
+      </div>
+      <div class="gen-outputs">
+        <div class="gen-pane">
+          <strong>docker-compose.yml</strong>
+          <pre><code id="gen-compose-out"></code></pre>
+          <div class="gen-actions">
+            <button type="button" class="btn-sm" id="dl-compose-btn">Download docker-compose.yml</button>
+            <button type="button" class="btn-sm" id="cp-compose-btn">Copy</button>
+          </div>
+        </div>
+        <div class="gen-pane">
+          <strong>.env</strong>
+          <pre><code id="gen-env-out"></code></pre>
+          <div class="gen-actions">
+            <button type="button" class="btn-sm" id="dl-env-btn">Download .env</button>
+            <button type="button" class="btn-sm" id="cp-env-btn">Copy</button>
+          </div>
+        </div>
+      </div>
+      <div class="gen-upsell">
+        <span id="gen-status">Stack ready. Want all 5 pre-built n8n workflows + Obsidian Starter Vault pre-wired to this stack?</span>
+        <a class="btn btn-primary" style="padding:10px 16px;font-size:0.88rem;" href="#pricing">Get All 5 Workflows — $19 Launch Price</a>
       </div>
     </div>
 
@@ -428,6 +550,72 @@ docker compose up -d
           document.getElementById("copy-dfy-msg")
         ));
       }
+
+      // Interactive Stack Generator
+      const gOs = document.getElementById("gen-os");
+      const gAi = document.getElementById("gen-ai");
+      const gVault = document.getElementById("gen-vault");
+      const gPort = document.getElementById("gen-port");
+      const outCompose = document.getElementById("gen-compose-out");
+      const outEnv = document.getElementById("gen-env-out");
+      const gStatus = document.getElementById("gen-status");
+
+      const buildStack = () => {
+        if (!outCompose || !outEnv) return;
+        const os = gOs.value;
+        const ai = gAi.value;
+        const vault = (gVault.value || "./obsidian-vault").trim();
+        const port = (gPort.value || "5678").replace(/[^0-9]/g, "") || "5678";
+        const tz = os === "win" ? "UTC" : "America/New_York";
+        const includeOllama = ai === "ollama";
+
+        let compose = "services:\n";
+        if (includeOllama) {
+          compose += "  ollama:\n    image: ollama/ollama:latest\n    restart: unless-stopped\n    ports:\n      - \"11434:11434\"\n    volumes:\n      - ollama_data:/root/.ollama\n\n";
+        }
+        compose += "  n8n:\n    image: docker.n8n.io/n8nio/n8n:latest\n    restart: unless-stopped\n    ports:\n      - \"" + port + ":5678\"\n    env_file:\n      - .env\n    volumes:\n      - n8n_data:/home/node/.n8n\n      - " + vault + ":/vault\n";
+        if (includeOllama) {
+          compose += "    depends_on:\n      - ollama\n";
+        }
+        compose += "\nvolumes:\n  n8n_data:\n" + (includeOllama ? "  ollama_data:\n" : "");
+
+        const env = [
+          "GENERIC_TIMEZONE=" + tz,
+          "N8N_HOST=localhost",
+          "N8N_PORT=" + port,
+          "PRIMARY_AI_PROVIDER=" + ai,
+          "OLLAMA_BASE_URL=" + (includeOllama ? "http://ollama:11434" : "http://host.docker.internal:11434"),
+          "OLLAMA_MODEL=llama3.2:3b",
+          "GEMINI_API_KEY=" + (ai === "gemini" ? "paste_your_google_ai_studio_free_key" : ""),
+          "OPENROUTER_API_KEY=" + (ai === "openrouter" ? "paste_your_openrouter_free_key" : ""),
+          "RSS_FEED_URL=https://hnrss.org/frontpage"
+        ].join("\n") + "\n";
+
+        outCompose.textContent = compose;
+        outEnv.textContent = env;
+      };
+
+      const downloadFile = (filename, content) => {
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+        if (gStatus) gStatus.textContent = "Downloaded " + filename + "! Grab the full 5-Workflow Bundle ($19 Launch Price) below to plug right in.";
+      };
+
+      if (gOs && gAi && gVault && gPort) {
+        [gOs, gAi, gVault, gPort].forEach(el => el.addEventListener("input", buildStack));
+        buildStack();
+        document.getElementById("dl-compose-btn").addEventListener("click", () => downloadFile("docker-compose.yml", outCompose.textContent));
+        document.getElementById("dl-env-btn").addEventListener("click", () => downloadFile(".env", outEnv.textContent));
+        document.getElementById("cp-compose-btn").addEventListener("click", () => copyText(outCompose.textContent, gStatus));
+        document.getElementById("cp-env-btn").addEventListener("click", () => copyText(outEnv.textContent, gStatus));
+      }
+
     })();
   </script>
 </body>

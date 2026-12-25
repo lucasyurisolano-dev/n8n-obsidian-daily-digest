@@ -252,7 +252,7 @@ docker compose up -d
             <li>One-time purchase — zero recurring fees</li>
           </ul>
         </div>
-        <a class="btn btn-primary" id="card-bundle-cta" href="#checkout-pending">Get Instant Access — $19</a>
+        <a class="btn btn-primary" id="card-bundle-cta" href="mailto:mqbmv8g1@mail.grokbot.com?subject=Order%3A%20%2419%20Kit%20%E2%80%94%202027%20AI%20%2B%20n8n%20%2B%20Obsidian%20Bundle&body=Hi%2C%20please%20send%20my%20%2419%20USD%20PayPal%20invoice%20for%20the%202027%20AI%20%2B%20n8n%20%2B%20Obsidian%20Bundle.%20Instant%20delivery%20email%3A%20">Get Instant Access — $19</a>
       </div>
 
       <div class="price-card">
@@ -269,7 +269,7 @@ docker compose up -d
             <li>Delivered within 48 hours with written handoff guide</li>
           </ul>
         </div>
-        <a class="btn btn-secondary" id="card-dfy-cta" href="#checkout-pending">Book 48h Setup — $79</a>
+        <a class="btn btn-secondary" id="card-dfy-cta" href="mailto:mqbmv8g1@mail.grokbot.com?subject=Order%3A%20%2479%20Setup%2048h%20%E2%80%94%202027%20AI%20%2B%20n8n%20Bundle&body=Hi%2C%20please%20send%20my%20%2479%20USD%20PayPal%20invoice%20for%20the%2048h%20Done-For-You%20Setup%20%2B%20Full%20Bundle.%20Workflow%20I%20want%20installed%3A%20">Book 48h Setup — $79</a>
       </div>
     </div>
 
@@ -310,13 +310,7 @@ docker compose up -d
         const el = document.getElementById(id);
         if (!el || !url) return;
         el.href = url;
-        if (url === "#checkout-pending") {
-          el.addEventListener("click", (e) => {
-            e.preventDefault();
-            const n = document.getElementById("checkout-notice");
-            if (n) { n.style.display = "block"; n.scrollIntoView({ behavior: "smooth", block: "center" }); }
-          });
-        } else {
+        if (url.startsWith("http")) {
           el.target = "_blank";
           el.rel = "noopener noreferrer";
         }

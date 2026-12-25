@@ -25,7 +25,7 @@
       color: var(--text);
       line-height: 1.6;
     }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 32px 20px 80px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; }
     .badge {
       display: inline-block;
       padding: 6px 12px;
@@ -67,6 +67,8 @@
       font-weight: 700;
       text-decoration: none;
       font-size: 1rem;
+      cursor: pointer;
+      border: none;
       transition: transform 0.12s ease, opacity 0.12s ease;
     }
     .btn:hover { transform: translateY(-1px); opacity: 0.94; }
@@ -76,12 +78,32 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
+    .btn-copy {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      background: transparent;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-copy:hover { color: var(--text); border-color: var(--accent); }
+    .copy-feedback {
+      min-height: 20px;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--accent-2);
+      text-align: center;
+    }
     .micro { color: var(--muted); font-size: 0.9rem; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 18px;
-      margin: 40px 0;
+      margin: 32px 0;
     }
     .card {
       background: var(--surface);
@@ -103,6 +125,42 @@
       margin-bottom: 10px;
     }
     h2 { font-size: 1.75rem; margin: 52px 0 16px; letter-spacing: -0.01em; }
+    .flow-list { display: flex; flex-direction: column; gap: 14px; margin: 20px 0 36px; }
+    .flow-row {
+      background: #0d1320;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .flow-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .flow-file { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; font-weight: 500; }
+    .nodes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .node {
+      background: var(--surface-2);
+      border: 1px solid #334567;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .node.trigger { border-color: var(--accent); color: #bae6fd; }
+    .node.ai { border-color: var(--accent-2); color: #bbf7d0; }
+    .arrow { color: var(--muted); font-weight: 700; font-size: 0.9rem; }
     .pricing {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -148,16 +206,6 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .notice {
-      display: none;
-      margin-top: 16px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fde68a;
-      font-size: 0.92rem;
-    }
     footer {
       margin-top: 64px;
       padding-top: 24px;
@@ -181,43 +229,60 @@
         <a class="btn btn-primary" id="hero-bundle-cta" href="#pricing">Get the 2027 Bundle — $19 (was $39)</a>
         <a class="btn btn-secondary" id="hero-dfy-cta" href="#pricing">Book 48h Done-For-You Setup — $79</a>
       </div>
-      <div class="micro">Instant download (JSON + Docker + Markdown Vault) · Own the files forever · Works with Ollama, Gemini Free Tier &amp; OpenRouter</div>
-      <div class="notice" id="checkout-notice">
-        Checkout link is being connected. Contact <span id="support-email-inline"></span> for early access.
-      </div>
+      <div class="micro">Instant ZIP delivery (5 JSON workflows + Docker + Obsidian Vault) · Pay via USD PayPal Invoice · Works with Ollama, Gemini Free Tier &amp; OpenRouter</div>
     </header>
 
-    <h2>What You Get Inside the Bundle</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="tag">WORKFLOW 01</span>
-        <h3>AI Email Triage</h3>
-        <p>Monitors your IMAP inbox, classifies priority &amp; category, writes a concise draft reply, and fires instant alerts for urgent messages.</p>
+    <h2>Architecture Preview — All 5 Included Workflows</h2>
+    <p class="micro">Every workflow imports cleanly into self-hosted n8n v1.x and routes AI calls through Workflow 05 so you never pay recurring Zapier or OpenAI bills.</p>
+    <div class="flow-list">
+      <div class="flow-row">
+        <div class="flow-title"><span>01 · AI Email Triage</span><span class="flow-file">01-ai-email-triage.json</span></div>
+        <div class="nodes">
+          <span class="node trigger">IMAP Inbox Trigger</span><span class="arrow">&rarr;</span>
+          <span class="node">Build Triage Prompt</span><span class="arrow">&rarr;</span>
+          <span class="node ai">Free AI Router (JSON)</span><span class="arrow">&rarr;</span>
+          <span class="node">Is Urgent?</span><span class="arrow">&rarr;</span>
+          <span class="node">Telegram Alert / Draft Reply</span>
+        </div>
       </div>
-      <div class="card">
-        <span class="tag">WORKFLOW 02</span>
-        <h3>Lead Capture &amp; AI Scoring</h3>
-        <p>Webhook endpoint that validates inbound leads, scores them 1–100 (hot/warm/cold), recommends next actions, and logs them to Notion.</p>
+      <div class="flow-row">
+        <div class="flow-title"><span>02 · Lead Capture &amp; AI Scoring</span><span class="flow-file">02-lead-capture-sheet-notion.json</span></div>
+        <div class="nodes">
+          <span class="node trigger">POST /webhook/lead-capture</span><span class="arrow">&rarr;</span>
+          <span class="node">Validate Email</span><span class="arrow">&rarr;</span>
+          <span class="node ai">AI Score (1–100, hot/warm/cold)</span><span class="arrow">&rarr;</span>
+          <span class="node">Save to Notion</span><span class="arrow">&rarr;</span>
+          <span class="node">JSON 200 Response</span>
+        </div>
       </div>
-      <div class="card">
-        <span class="tag">WORKFLOW 03</span>
-        <h3>Private Telegram AI Assistant</h3>
-        <p>Your own Telegram bot locked to your user ID allowlist, routed through free-tier AI models with zero per-seat subscription.</p>
+      <div class="flow-row">
+        <div class="flow-title"><span>03 · Private Telegram AI Assistant</span><span class="flow-file">03-telegram-ai-assistant.json</span></div>
+        <div class="nodes">
+          <span class="node trigger">Telegram Trigger</span><span class="arrow">&rarr;</span>
+          <span class="node">User ID Allowlist Guard</span><span class="arrow">&rarr;</span>
+          <span class="node ai">Free AI Router</span><span class="arrow">&rarr;</span>
+          <span class="node">Send Clean Telegram Reply</span>
+        </div>
       </div>
-      <div class="card">
-        <span class="tag">WORKFLOW 04</span>
-        <h3>Obsidian Daily Digest Auto-Filer</h3>
-        <p>Pulls RSS headlines every morning, summarizes key insights in clean Markdown, and drops the note directly into your Obsidian vault.</p>
+      <div class="flow-row">
+        <div class="flow-title"><span>04 · Obsidian Daily Digest Auto-Filer (Free Preview Included)</span><span class="flow-file">04-obsidian-daily-digest.json</span></div>
+        <div class="nodes">
+          <span class="node trigger">Cron 07:30 Daily</span><span class="arrow">&rarr;</span>
+          <span class="node">Fetch RSS Feed</span><span class="arrow">&rarr;</span>
+          <span class="node ai">Summarize Top Headlines</span><span class="arrow">&rarr;</span>
+          <span class="node">Format Frontmatter MD</span><span class="arrow">&rarr;</span>
+          <span class="node">Write /vault/01-Daily-Digests/</span>
+        </div>
       </div>
-      <div class="card">
-        <span class="tag">WORKFLOW 05</span>
-        <h3>Free-Tier AI API Router</h3>
-        <p>Single endpoint used by all workflows with automatic fallback: Local Ollama &rarr; Google Gemini Free Tier &rarr; OpenRouter <code>:free</code> models.</p>
-      </div>
-      <div class="card">
-        <span class="tag">INCLUDED EXTRAS</span>
-        <h3>Obsidian Vault + 1-Command Docker</h3>
-        <p>Pre-organized folders, Markdown templates, reusable prompts, <code>docker-compose.yml</code>, and a clear 10-minute English setup guide.</p>
+      <div class="flow-row">
+        <div class="flow-title"><span>05 · Free-Tier Multi-Provider AI Router</span><span class="flow-file">05-free-tier-ai-api-router.json</span></div>
+        <div class="nodes">
+          <span class="node trigger">POST /webhook/free-ai-router</span><span class="arrow">&rarr;</span>
+          <span class="node ai">1. Local Ollama ($0)</span><span class="arrow">&rarr;</span>
+          <span class="node ai">2. Gemini Free Tier</span><span class="arrow">&rarr;</span>
+          <span class="node ai">3. OpenRouter :free</span><span class="arrow">&rarr;</span>
+          <span class="node">Return Unified JSON</span>
+        </div>
       </div>
     </div>
 
@@ -228,8 +293,8 @@ docker compose up -d
 
     <div class="free-box">
       <div>
-        <strong>Want to test the code first?</strong>
-        <div class="micro">Grab the standalone Obsidian Daily Digest n8n workflow JSON for free.</div>
+        <strong>Want to inspect the code first?</strong>
+        <div class="micro">Download the standalone Obsidian Daily Digest n8n workflow JSON for free — no email required.</div>
       </div>
       <a class="btn btn-secondary" id="free-template-cta" href="./downloads/obsidian-daily-digest-free.json" download>Download Free Workflow JSON</a>
     </div>
@@ -246,13 +311,17 @@ docker compose up -d
           </div>
           <ul class="clean">
             <li>All 5 tested n8n workflow JSON files</li>
-            <li>Obsidian Starter Vault (folders, templates, prompts)</li>
+            <li>Obsidian Starter Vault (4 folders, templates, 3 prompts)</li>
             <li><code>docker-compose.yml</code> + <code>.env.example</code></li>
             <li>10-minute English Quick-Start Guide</li>
             <li>One-time purchase — zero recurring fees</li>
           </ul>
         </div>
-        <a class="btn btn-primary" id="card-bundle-cta" href="mailto:mqbmv8g1@mail.grokbot.com?subject=Order%3A%20%2419%20Kit%20%E2%80%94%202027%20AI%20%2B%20n8n%20%2B%20Obsidian%20Bundle&body=Hi%2C%20please%20send%20my%20%2419%20USD%20PayPal%20invoice%20for%20the%202027%20AI%20%2B%20n8n%20%2B%20Obsidian%20Bundle.%20Instant%20delivery%20email%3A%20">Get Instant Access — $19</a>
+        <div>
+          <a class="btn btn-primary" style="width:100%" id="card-bundle-cta" href="mailto:mqbmv8g1@mail.grokbot.com">Request $19 PayPal Invoice</a>
+          <button type="button" class="btn-copy" id="copy-bundle-btn">No email app? Copy $19 order email in 1 click</button>
+          <div class="copy-feedback" id="copy-bundle-msg" aria-live="polite"></div>
+        </div>
       </div>
 
       <div class="price-card">
@@ -269,7 +338,11 @@ docker compose up -d
             <li>Delivered within 48 hours with written handoff guide</li>
           </ul>
         </div>
-        <a class="btn btn-secondary" id="card-dfy-cta" href="mailto:mqbmv8g1@mail.grokbot.com?subject=Order%3A%20%2479%20Setup%2048h%20%E2%80%94%202027%20AI%20%2B%20n8n%20Bundle&body=Hi%2C%20please%20send%20my%20%2479%20USD%20PayPal%20invoice%20for%20the%2048h%20Done-For-You%20Setup%20%2B%20Full%20Bundle.%20Workflow%20I%20want%20installed%3A%20">Book 48h Setup — $79</a>
+        <div>
+          <a class="btn btn-secondary" style="width:100%" id="card-dfy-cta" href="mailto:mqbmv8g1@mail.grokbot.com">Request $79 Setup Invoice</a>
+          <button type="button" class="btn-copy" id="copy-dfy-btn">No email app? Copy $79 order email in 1 click</button>
+          <div class="copy-feedback" id="copy-dfy-msg" aria-live="polite"></div>
+        </div>
       </div>
     </div>
 
@@ -284,13 +357,13 @@ docker compose up -d
         <p>Yes. Anywhere Docker and Obsidian run, plus any $5 Linux VPS if you prefer 24/7 cloud hosting.</p>
       </div>
       <div class="card">
-        <h3>How are files delivered?</h3>
-        <p>Immediately after checkout you receive the complete ZIP package with all 5 JSON workflows, Docker config, Obsidian vault, and documentation.</p>
+        <h3>How does PayPal invoice delivery work?</h3>
+        <p>Click the order button (or copy the order email), send it from your inbox, and you receive an official USD PayPal invoice followed by the instant ZIP package.</p>
       </div>
     </div>
 
     <footer>
-      New Year 2027 AI + n8n + Obsidian Automation Bundle · Self-Hosted &amp; Private · Support: <span id="support-email-footer"></span>
+      New Year 2027 AI + n8n + Obsidian Automation Bundle · Self-Hosted &amp; Private · Direct Order / Support: <span id="support-email-footer"></span>
     </footer>
   </div>
 
@@ -298,13 +371,13 @@ docker compose up -d
   <script>
     (function () {
       const cfg = window.BUNDLE_CHECKOUT_CONFIG || {};
+      const email = cfg.supportEmail || "mqbmv8g1@mail.grokbot.com";
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
       setTxt("promo-badge", cfg.promoBadge);
       setTxt("bundle-price", cfg.bundlePrice);
       setTxt("bundle-compare", cfg.bundleCompareAt);
       setTxt("dfy-price", cfg.dfyPrice);
-      setTxt("support-email-inline", cfg.supportEmail);
-      setTxt("support-email-footer", cfg.supportEmail);
+      setTxt("support-email-footer", email);
 
       const bindCheckout = (id, url) => {
         const el = document.getElementById(id);
@@ -323,6 +396,37 @@ docker compose up -d
       if (cfg.freeTemplateUrl) {
         const f = document.getElementById("free-template-cta");
         if (f) f.href = cfg.freeTemplateUrl;
+      }
+
+      const copyText = async (text, msgEl) => {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        if (msgEl) {
+          msgEl.textContent = "Copied! Send to " + email + " to get your USD PayPal invoice.";
+        }
+      };
+
+      const bBtn = document.getElementById("copy-bundle-btn");
+      if (bBtn) {
+        bBtn.addEventListener("click", () => copyText(
+          "To: " + email + "\nSubject: Order: $19 Kit — 2027 AI + n8n + Obsidian Bundle\n\nHi, please send my $19 USD PayPal invoice for the 2027 AI + n8n + Obsidian Bundle.",
+          document.getElementById("copy-bundle-msg")
+        ));
+      }
+      const dBtn = document.getElementById("copy-dfy-btn");
+      if (dBtn) {
+        dBtn.addEventListener("click", () => copyText(
+          "To: " + email + "\nSubject: Order: $79 Setup 48h — 2027 AI + n8n Bundle\n\nHi, please send my $79 USD PayPal invoice for the 48h Done-For-You Setup + Full Bundle.",
+          document.getElementById("copy-dfy-msg")
+        ));
       }
     })();
   </script>

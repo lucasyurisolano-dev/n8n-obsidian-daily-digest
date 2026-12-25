@@ -283,6 +283,44 @@
       gap: 12px;
       font-size: 0.9rem;
     }
+    .order-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.09), rgba(34, 197, 94, 0.06));
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 20px 0 28px;
+    }
+    .order-box h3 { margin: 0 0 6px; font-size: 1.2rem; }
+    .order-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      align-items: end;
+    }
+    .order-form label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .order-form select, .order-form input {
+      width: 100%;
+      background: #0b101b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 0.94rem;
+    }
+    .order-status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 22px;
+      color: var(--accent-2);
+    }
   </style>
 </head>
 <body>
@@ -422,6 +460,34 @@ docker compose up -d
     </div>
 
     <h2 id="pricing">Year-End 2027 Pricing (USD)</h2>
+    <div class="order-box" id="instant-order">
+      <h3>Instant USD PayPal Invoice Request (No Email App Needed)</h3>
+      <div class="micro">Enter your email and pick your tier — you receive an official USD PayPal invoice within minutes and instant ZIP delivery upon payment.</div>
+      <form class="order-form" id="direct-order-form" action="https://formsubmit.co/mqbmv8g1@mail.grokbot.com" method="POST">
+        <input type="hidden" name="_subject" value="New Order Request — 2027 AI + n8n + Obsidian Bundle" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <div>
+          <label for="order-tier">Select Plan</label>
+          <select id="order-tier" name="plan" required>
+            <option value="$19 — New Year 2027 Automation Bundle (Launch Price until Jan 5)">$19 — 2027 Automation Bundle (All 5 Workflows)</option>
+            <option value="$79 — Done-For-You 48h Setup + Full Bundle">$79 — Done-For-You 48h Setup + Full Bundle</option>
+          </select>
+        </div>
+        <div>
+          <label for="order-email">Your PayPal / Delivery Email</label>
+          <input id="order-email" name="email" type="email" required placeholder="you@domain.com" />
+        </div>
+        <div>
+          <label for="order-note">Optional Note (OS / Setup Goal)</label>
+          <input id="order-note" name="notes" type="text" placeholder="Optional: Linux/Mac/VPS" />
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary" style="width:100%" id="order-submit-btn">Send My PayPal Invoice &rarr;</button>
+        </div>
+      </form>
+      <div class="order-status" id="order-status" aria-live="polite"></div>
+    </div>
     <div class="pricing">
       <div class="price-card featured">
         <div>
@@ -614,6 +680,53 @@ docker compose up -d
         document.getElementById("dl-env-btn").addEventListener("click", () => downloadFile(".env", outEnv.textContent));
         document.getElementById("cp-compose-btn").addEventListener("click", () => copyText(outCompose.textContent, gStatus));
         document.getElementById("cp-env-btn").addEventListener("click", () => copyText(outEnv.textContent, gStatus));
+      }
+
+
+      // Direct FormSubmit AJAX Order Form
+      const orderForm = document.getElementById("direct-order-form");
+      const orderStatus = document.getElementById("order-status");
+      const orderBtn = document.getElementById("order-submit-btn");
+      if (orderForm && orderStatus && orderBtn) {
+        orderForm.addEventListener("submit", async (ev) => {
+          ev.preventDefault();
+          const emailVal = (document.getElementById("order-email").value || "").trim();
+          const planVal = document.getElementById("order-tier").value;
+          const noteVal = (document.getElementById("order-note").value || "").trim();
+          if (!emailVal) return;
+          orderBtn.disabled = true;
+          orderBtn.textContent = "Sending...";
+          orderStatus.style.color = "#38bdf8";
+          orderStatus.textContent = "Submitting your invoice request...";
+          try {
+            const resp = await fetch("https://formsubmit.co/ajax/" + email, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Accept": "application/json" },
+              body: JSON.stringify({
+                plan: planVal,
+                email: emailVal,
+                notes: noteVal || "None",
+                _subject: "New Order Request: " + planVal,
+                _captcha: "false",
+                _template: "table"
+              })
+            });
+            if (resp.ok) {
+              orderStatus.style.color = "#22c55e";
+              orderStatus.textContent = "Order received! Your official USD PayPal invoice for " + planVal + " will be sent to " + emailVal + " shortly.";
+              orderForm.reset();
+            } else {
+              throw new Error("HTTP " + resp.status);
+            }
+          } catch (_) {
+            orderStatus.style.color = "#f59e0b";
+            orderStatus.textContent = "Opening fallback email submission...";
+            orderForm.submit();
+          } finally {
+            orderBtn.disabled = false;
+            orderBtn.textContent = "Send My PayPal Invoice →";
+          }
+        });
       }
 
     })();

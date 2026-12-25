@@ -219,14 +219,14 @@
 <body>
   <div class="wrap">
     <header>
-      <span class="badge" id="promo-badge">YEAR-END 2027 BUNDLE · 50% OFF UNTIL JAN 5</span>
+      <span class="badge" id="promo-badge">NEW YEAR 2027 BUNDLE · LAUNCH PRICE $19 UNTIL JAN 5</span>
       <h1>Automate Your 2027 Workflow in 10 Minutes — Zero Monthly SaaS Fees.</h1>
       <p class="sub">
         5 battle-tested n8n + AI workflows, a ready-to-use Obsidian starter vault, and a 1-command Docker setup.
         Self-hosted, private, and built for solo builders and small teams in the US &amp; EU.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" id="hero-bundle-cta" href="#pricing">Get the 2027 Bundle — $19 (was $39)</a>
+        <a class="btn btn-primary" id="hero-bundle-cta" href="#pricing">Get the 2027 Bundle — $19 (Launch Price)</a>
         <a class="btn btn-secondary" id="hero-dfy-cta" href="#pricing">Book 48h Done-For-You Setup — $79</a>
       </div>
       <div class="micro">Instant ZIP delivery (5 JSON workflows + Docker + Obsidian Vault) · Pay via USD PayPal Invoice · Works with Ollama, Gemini Free Tier &amp; OpenRouter</div>
@@ -303,11 +303,10 @@ docker compose up -d
     <div class="pricing">
       <div class="price-card featured">
         <div>
-          <span class="tag">MOST POPULAR · 50% OFF</span>
+          <span class="tag">MOST POPULAR · LAUNCH PRICE UNTIL JAN 5</span>
           <h3>New Year 2027 Automation Bundle</h3>
           <div class="price-line">
             <span class="price" id="bundle-price">$19</span>
-            <span class="strike" id="bundle-compare">$39</span>
           </div>
           <ul class="clean">
             <li>All 5 tested n8n workflow JSON files</li>
@@ -375,7 +374,6 @@ docker compose up -d
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
       setTxt("promo-badge", cfg.promoBadge);
       setTxt("bundle-price", cfg.bundlePrice);
-      setTxt("bundle-compare", cfg.bundleCompareAt);
       setTxt("dfy-price", cfg.dfyPrice);
       setTxt("support-email-footer", email);
 

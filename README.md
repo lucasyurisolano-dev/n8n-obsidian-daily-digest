@@ -27,7 +27,7 @@ A clean, production-tested `n8n` workflow you can import in 2 minutes to automat
 
 ## Want the Complete 5-Workflow Stack for 2027?
 
-If this free template saves you time, check out the **New Year 2027 AI + n8n Automation Bundle** (Year-End launch price: **$19**, regularly **$39**, ends Jan 5):
+If this free template saves you time, check out the **New Year 2027 AI + n8n Automation Bundle** (Year-End launch price: **$19**, regularly **regular price**, ends Jan 5):
 
 - **5 Tested `n8n` JSON Workflows:** AI Email Triage, Lead Capture → Sheet/Notion + Alert, Telegram AI Assistant Bot, Obsidian Daily Digest Auto-Filer, and Free-Tier Multi-API AI Router.
 - **Obsidian Starter Vault** + copy-paste prompt pack.

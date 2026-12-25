@@ -1,0 +1,18 @@
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n-obsidian-digest
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=${GENERIC_TIMEZONE:-UTC}
+      - TZ=${GENERIC_TIMEZONE:-UTC}
+      - DIGEST_RSS_URL=${DIGEST_RSS_URL:-https://hnrss.org/frontpage?count=10}
+      - AI_ROUTER_URL=${AI_ROUTER_URL:-http://host.docker.internal:11434/api/generate}
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./vault:/vault
+
+volumes:
+  n8n_data:

@@ -1,40 +1,24 @@
-# Free n8n + AI Workflow: Automated Daily Digest (Self-Hosted, $0/mo)
+# Free n8n + AI Workflow: Automated Daily Digest
 
-A clean, production-tested `n8n` workflow you can import in 2 minutes to automate daily summaries and triage — running 100% self-hosted on free-tier AI APIs with zero Zapier or Make subscriptions.
-
+Self-hosted n8n workflow template that creates daily Markdown digests for Obsidian using a local Ollama model. The repository includes a free workflow, a Docker Compose example and offline contract tests. No paid API is required for local inference; you need your own running n8n and Ollama instance.
 
 ## What This Free Workflow Does
-- Collects incoming notes/items automatically on a schedule or webhook.
-- Sends them through a structured AI prompt using free-tier LLM APIs (no paid OpenAI subscription required).
-- Outputs a clean, formatted Markdown digest ready for **Obsidian**, **Telegram**, or **Email**.
+- Fetches and summarizes up to eight RSS headlines manually or every morning at 07:30 in the workflow timezone.
+- Uses the Ollama Generate API with non-streaming JSON; an existing compatible custom router can also be configured.
+- Writes a Markdown digest to a dedicated, mounted Obsidian folder. Empty feeds and failed or incomplete model responses stop before writing.
 
-## Quick Start (3 Minutes)
-1. **Run self-hosted `n8n`** (or use your existing instance):
-   ```bash
-   docker compose up -d
-   ```
-2. Open `http://localhost:5678` in your browser.
-3. Click **Workflows → Import from File** and select `obsidian-daily-digest-free.json`.
-4. Add your free-tier API key in the workflow credentials panel.
-5. Click **Test Workflow** and verify the Markdown output.
+## Quick Start
+See [QUICKSTART-FREE.md](QUICKSTART-FREE.md) for requirements, importing, configuring the model and URL, running the manual trigger, and publishing the daily schedule.
 
 ## Repository Contents
-- `obsidian-daily-digest-free.json` — Ready-to-import `n8n` workflow file.
-- `docker-compose.yml` — Minimal self-hosted `n8n` setup.
-- `README.md` — Setup and customization instructions.
+- `obsidian-daily-digest-free.json` — importable n8n workflow.
+- `docker-compose.yml` — local self-hosted n8n example with file access restricted to the digest folder.
+- `QUICKSTART-FREE.md` — setup and migration instructions.
+- `tests/digest.test.cjs` — dependency-free regression tests.
 
----
+## Verification
+Run `node --test tests/digest.test.cjs` using Node.js 20 or newer. These tests use synthetic input to validate the request/response contract and Markdown creation without contacting paid APIs. A live n8n and Ollama integration run is still required for your environment.
 
-## Want the Complete 5-Workflow Stack for 2027?
-
-If this free template saves you time, check out the **New Year 2027 AI + n8n Automation Bundle** (Year-End launch price: **$19**, regularly **regular price**, ends Jan 5):
-
-- **5 Tested `n8n` JSON Workflows:** AI Email Triage, Lead Capture → Sheet/Notion + Alert, Telegram AI Assistant Bot, Obsidian Daily Digest Auto-Filer, and Free-Tier Multi-API AI Router.
-- **Obsidian Starter Vault** + copy-paste prompt pack.
-- **10-Minute English Setup Guide** + full `docker-compose.yml`.
-- **Optional Done-For-You 48h Setup ($79):** Want us to install and wire 1 workflow directly into your stack? Available on the same page.
-
-👉 **[Get the New Year 2027 Bundle ($19) or 48h Setup ($79)](https://lucasyurisolano-dev.github.io/n8n-obsidian-daily-digest/)**
 
 ## License
-MIT License — free to use, fork, and adapt for personal or commercial projects.
+MIT License. See [LICENSE](LICENSE).

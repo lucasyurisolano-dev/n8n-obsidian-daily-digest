@@ -2,14 +2,17 @@
 
 A clean, production-tested `n8n` workflow you can import in 2 minutes to automate daily summaries and triage — running 100% self-hosted on free-tier AI APIs with zero Zapier or Make subscriptions.
 
+## Choose Your Setup: Free Starter vs. Pro Pack vs. Done-For-You 24h
 
-| Option | What You Get | Price | Order / Access |
-| :--- | :--- | :--- | :--- |
-| **Free MIT Repo** | 1 starter n8n workflow JSON + `docker-compose.yml` | **$0** | Included in this repo |
-| **Complete 5-Workflow Pro Pack** | All 5 production n8n JSONs (Email Triage, Lead Scoring, Telegram AI Bot, Obsidian Digest, 3-Tier Free AI Router) + Obsidian Starter Vault + Prompt Pack + Setup Guide | **$19 USD** (Launch Price until Jan 5, 2027) | [Instant Order via PayPal Invoice](https://lucasyurisolano-dev.github.io/n8n-obsidian-daily-digest/#instant-order) |
-| **Done-For-You 48h Setup** | Complete 5-Workflow Pack + custom install & wiring of 1 workflow on your self-hosted stack | **$79 USD** (one-time) | [Book 48h Setup](https://lucasyurisolano-dev.github.io/n8n-obsidian-daily-digest/#instant-order) |
+| Option | What's Included | Delivery | Price (USD) |
+|---|---|---|---|
+| **Open-Source Starter (This Repo)** | Core MIT n8n workflow JSON (single RSS → AI → Markdown daily note) | Clone now | **$0** |
+| **Pro Pack (5-Workflow Bundle)** | 5 production-ready n8n `.json` workflows (Multi-RSS + Deduplication + 3-Tier Free AI Failover Router + Idempotent Obsidian Writer + Telegram/Email Error Alerts), 1-command Docker Compose, and setup guide *(launch price through Jan 5, 2027)* | Instant digital delivery | **$19** |
+| **Done-For-You 24h VPS Setup** | Complete self-hosted n8n + Obsidian daily digest + AI failover stack built to your feeds and delivered ready to import with a 5-minute guide (**zero passwords or logins ever shared**) | Within 24–48h | **$79** |
 
-> **Zero subscriptions.** Pay via PayPal Invoice. Includes 14-day EU/UK withdrawal notice. Need a non-technical 24h landing page or Zapier/Make migration instead? See [SwiftSetup24 ($49 / $99)](https://lucasyurisolano-dev.github.io/done-for-you-24h/#instant-order).
+- **Generate your free Docker stack:** [Interactive Stack Generator](https://lucasyurisolano-dev.github.io/n8n-obsidian-daily-digest/#stack-generator)
+- **Order Pro Pack ($19) or Done-For-You Setup ($79) via PayPal USD Invoice:** [Request Instant Order](https://lucasyurisolano-dev.github.io/n8n-obsidian-daily-digest/#instant-order) *(PayPal USD invoice sent automatically; 14-day EU/UK withdrawal terms apply; zero passwords ever requested).*
+- **Need a non-technical 24h landing page or Make/Zapier automation instead?** [SwiftSetup24 ($49 / $99)](https://lucasyurisolano-dev.github.io/done-for-you-24h/#instant-order)
 
 ## What This Free Workflow Does
 - Collects incoming notes/items automatically on a schedule or webhook.
